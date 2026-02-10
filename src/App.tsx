@@ -1,6 +1,6 @@
 import { useState, useEffect } from 'react';
 import axios from 'axios';
-import { WiDaySunny, WiCloudy, WiRain, WiSnow, WiThunderstorm, WiShowers } from 'react-icons/wi'; // 아이콘 가져오기
+import { WiDaySunny, WiCloudy, WiRain, WiSnow, WiThunderstorm, WiShowers, WiFog } from 'react-icons/wi'; // 아이콘 가져오기
 import { FaSearch, FaLocationArrow, FaHeadSideMask } from 'react-icons/fa'; // 돋보기, 위치 아이콘 추가
 import './App.css';
 
@@ -66,7 +66,7 @@ function App() {
           getWeatherByLocation(lat, lon);
         }
       },
-      (err) => {
+      () => {
         setError('위치 정보를 허용해주세요! 📍');
         setLoading(false);
       }
