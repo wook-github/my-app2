@@ -1,0 +1,216 @@
+/* 전체 화면 설정 */
+.weather-container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-height: 100vh;
+  /* 하늘색 그라데이션 배경 */
+  background: linear-gradient(180deg, #89f7fe 0%, #66a6ff 100%);
+  color: white;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+}
+
+/* 날씨 박스 */
+.weather-box {
+  background: rgba(255, 255, 255, 0.2);
+  /* 반투명 유리 효과 */
+  backdrop-filter: blur(10px);
+  padding: 40px;
+  border-radius: 20px;
+  text-align: center;
+  box-shadow: 0 8px 32px 0 rgba(31, 38, 135, 0.37);
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  min-width: 300px;
+}
+
+h2 {
+  margin: 0;
+  font-size: 1.5rem;
+  font-weight: normal;
+}
+
+.temp {
+  font-size: 5rem;
+  margin: 10px 0;
+  font-weight: bold;
+}
+
+.desc {
+  font-size: 1.2rem;
+  margin: 0;
+  text-transform: capitalize;
+}
+
+.loading,
+.error {
+  font-size: 1.2rem;
+  font-weight: bold;
+}
+
+/* 아이콘 박스 */
+.icon-box {
+  margin: 10px 0;
+  animation: float 3s ease-in-out infinite;
+  /* 둥둥 떠다니는 애니메이션 */
+}
+
+/* 구분선 */
+.divider {
+  height: 1px;
+  background: rgba(255, 255, 255, 0.3);
+  margin: 20px 0;
+  width: 100%;
+}
+
+/* 옷차림 추천 영역 */
+.outfit-box h3 {
+  margin: 0 0 10px 0;
+  font-size: 1.1rem;
+  color: #dfe6e9;
+}
+
+.outfit-box p {
+  font-size: 1.3rem;
+  font-weight: bold;
+  margin: 0;
+  word-break: keep-all;
+  /* 한글 단어 끊김 방지 */
+  line-height: 1.5;
+}
+
+/* 둥둥 떠다니는 애니메이션 효과 */
+@keyframes float {
+  0% {
+    transform: translateY(0px);
+  }
+
+  50% {
+    transform: translateY(-10px);
+  }
+
+  100% {
+    transform: translateY(0px);
+  }
+}
+
+/* 검색창 박스 */
+.search-box {
+  display: flex;
+  gap: 10px;
+  margin-bottom: 30px;
+  background: white;
+  padding: 5px 10px;
+  border-radius: 30px;
+  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+  width: 90%;
+  max-width: 400px;
+}
+
+/* 입력칸 */
+.search-box input {
+  flex: 1;
+  border: none;
+  outline: none;
+  padding: 10px;
+  font-size: 1rem;
+  border-radius: 30px;
+}
+
+/* 검색 버튼 */
+.search-box button {
+  background: none;
+  border: none;
+  cursor: pointer;
+  color: #74b9ff;
+  font-size: 1.2rem;
+  transition: transform 0.2s;
+  display: flex;
+  /* 아이콘 중앙 정렬 */
+  align-items: center;
+}
+
+.search-box button:hover {
+  transform: scale(1.1);
+  color: #0984e3;
+}
+
+/* 도시 이름 강조 */
+.city-name {
+  font-size: 2rem;
+  font-weight: bold;
+  text-transform: capitalize;
+  /* 첫 글자 대문자 */
+  margin-bottom: 10px;
+}
+
+/* 디테일 그리드 (3단 배치) */
+.detail-grid {
+  display: flex;
+  justify-content: space-around;
+  /* 간격 균등 배치 */
+  width: 100%;
+  margin: 20px 0;
+  gap: 10px;
+}
+
+.detail-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  background: rgba(255, 255, 255, 0.2);
+  /* 살짝 밝은 배경 */
+  padding: 10px 15px;
+  border-radius: 10px;
+  flex: 1;
+  /* 너비 똑같이 차지 */
+}
+
+.detail-item .label {
+  font-size: 0.9rem;
+  opacity: 0.8;
+  margin-bottom: 5px;
+}
+
+.detail-item .value {
+  font-size: 1.2rem;
+  font-weight: bold;
+}
+
+/* 마스크 알림 박스 */
+.mask-alert {
+  margin-top: 15px;
+  background-color: rgba(255, 87, 87, 0.8);
+  /* 붉은색 경고 */
+  color: white;
+  padding: 8px 15px;
+  border-radius: 20px;
+  font-weight: bold;
+  font-size: 1rem;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  /* 아이콘과 텍스트 사이 간격 */
+  animation: pulse 2s infinite;
+  /* 깜빡이는 효과 */
+}
+
+/* 깜빡임 애니메이션 */
+@keyframes pulse {
+  0% {
+    transform: scale(1);
+  }
+
+  50% {
+    transform: scale(1.05);
+  }
+
+  100% {
+    transform: scale(1);
+  }
+}
+
+/* 미세먼지 텍스트 쉐도우 (잘 보이게) */
+.value {
+  text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.1);
+}
